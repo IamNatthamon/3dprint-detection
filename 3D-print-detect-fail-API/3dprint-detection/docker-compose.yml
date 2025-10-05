@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: 3d-print-app
+    ports:
+      - "8080:8000"   # เปิดที่ http://localhost:8080
+    # ถ้าต้องการเก็บไฟล์ผลลัพธ์คงทนขณะพัฒนา ให้แมพเฉพาะโฟลเดอร์จำเป็นเท่านั้น
+    volumes:
+      - ./uploads:/app/uploads
+      - ./results:/app/results
+      # - ./backend/database.db:/app/backend/database.db   # มีไฟล์จริงค่อยเปิดใช้
+      # - ./backend/best.pt:/app/backend/best.pt           # มีไฟล์จริงค่อยเปิดใช้
+    restart: unless-stopped
